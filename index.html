@@ -184,9 +184,7 @@
 <body class="bg-light-surface-container-high text-light-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary">
 
   <!-- Audio Latar Romantis -->
-<audio id="bg-music" loop preload="auto" playsinline webkit-playsinline>
-  <source src="assets/lagu-kita.mp3" type="audio/mpeg">
-</audio>
+<audio id="bg-music" src="assets/lagu-kita.mp3" loop preload="auto" playsinline webkit-playsinline></audio>
 
 
   <!-- Tombol Mengambang Play / Pause Musik -->
@@ -573,14 +571,25 @@
     }
 
     function toggleMusic() {
-      if (!bgMusic) return;
-      if (isPlaying) {
-        bgMusic.pause();
-        updateMusicUI(false);
-      } else {
-        playMusic();
-      }
-    }
+  var audio = document.getElementById('bg-music');
+  if (!audio) {
+    musicLabel.textContent = 'No Audio';
+    return;
+  }
+  if (isPlaying) {
+    audio.pause();
+    updateMusicUI(false);
+  } else {
+    audio.muted = false;
+    audio.volume = 0.6;
+    audio.play().then(function() {
+      updateMusicUI(true);
+    }).catch(function(err) {
+      musicLabel.textContent = err.name || 'Error';
+      isPlaying = false;
+    });
+  }
+}
 
     function showView(target) {
       if (target === 'hub' && !isPlaying) {

@@ -184,9 +184,9 @@
 <body class="bg-light-surface-container-high text-light-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary">
 
   <!-- Audio Latar Romantis -->
-  <audio id="bg-music" loop preload="auto">
-    <source src="assets/lagu-kita.mp3" type="audio/mpeg">
-  </audio>
+<audio id="bg-music" loop preload="auto" playsinline webkit-playsinline>
+  <source src="assets/lagu-kita.mp3" type="audio/mpeg">
+</audio>
 
 
   <!-- Tombol Mengambang Play / Pause Musik -->
@@ -559,12 +559,17 @@
 
     function playMusic() {
       if (!bgMusic) return;
+      bgMusic.muted = false;
       bgMusic.volume = 0.5;
-      bgMusic.play().then(function() {
-        updateMusicUI(true);
-      }).catch(function() {
-        updateMusicUI(false);
-      });
+      var playPromise = bgMusic.play();
+      if (playPromise !== undefined) {
+        playPromise.then(function() {
+          updateMusicUI(true);
+        }).catch(function(err) {
+          console.log('Audio diblokir:', err);
+          updateMusicUI(false);
+        });
+      }
     }
 
     function toggleMusic() {
